@@ -24,4 +24,4 @@ An error free execution would look like this
 <img src="https://github.com/maxng07/ted-gui/blob/master/doc/debugger2.png">
 Notice the array [ "ted-wb.wasm", "-p", "123", "-e", "-t", "hello%20world!" ] which correlates to the input and selection on the html form.
 
-You can design your html or webapp and provides the 3 necessary inputs to TED-GUI wasm to compute.
+You can design your html or webapp and provides the 3 necessary inputs to TED-GUI wasm for compute.
