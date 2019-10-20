@@ -9,4 +9,16 @@ A good place to start with WebAssembly/Wasm will be <a href="https://webassembly
 TED-GUI wasm uses a much simplier approach. Using the same concept as TED, it exposes the CLI through go/flags and allows js to interact with the wasm by passing the necessary CLI arguments. This Wiki the CLI arguments and shows how js can interact using argv.js. With this information, you can build a html or WebApp using JS with TED-GUI wasm.
 
 ## Anatomy of TED-GUI WASM
+<img src="https://github.com/maxng07/ted-gui/blob/master/doc/debugger.png">
+
+This is taken from a Firefox browser with developer console. TED-GUI wasm is triggered without any arguments and the following error is output to console. The binary expects the following argument to be supplied to it
+
+-e  Encryption set to true by default, to decrypt set -e=false or -e=0
+-p  passphrase to be used for encryption or decryption. Please remember the passphrase.
+-t  text to be encipher/decipher
+
+From the same console, you will also notice an array with [ "ted-wb.wasm", "-p", "", "", "-t", "" ]
+This is javascript using argv.js to pass the arguments in array to wasm. The name of the wasm must come first as the js api expects it, but the rest of the arguments need not be in the right sequence, however all 3 arguments are needed.
+
+An error free execution would look like this
 
