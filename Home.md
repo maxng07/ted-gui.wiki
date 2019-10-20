@@ -21,4 +21,7 @@ From the same console, you will also notice an array with [ "ted-wb.wasm", "-p",
 This is javascript using argv.js to pass the arguments in array to wasm. The name of the wasm must come first as the js api expects it, but the rest of the arguments need not be in the right sequence, however all 3 arguments are needed.
 
 An error free execution would look like this
+<img src="https://github.com/maxng07/ted-gui/blob/master/doc/debugger2.png">
+Notice the array [ "ted-wb.wasm", "-p", "123", "-e", "-t", "hello%20world!" ] which correlates to the input and selection on the html form.
 
+You can design your html or webapp and provides the 3 necessary inputs to TED-GUI wasm to compute.
