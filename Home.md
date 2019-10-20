@@ -1,4 +1,4 @@
-Welcome to the ted-gui wiki! <br />
+## Welcome to the TED-GUI wiki! <br />
 <img src="https://github.com/maxng07/ted/blob/master/avatar.png">
 
 
@@ -6,6 +6,7 @@ This page seeks to provide information on the integration of TED Wasm used in TE
 
 A good place to start with WebAssembly/Wasm will be <a href="https://webassembly.org/"> WebAssembly Website </a> and <a href="https://developer.mozilla.org/en-US/docs/WebAssembly"> Mozilla Site </a> on using WebAssembly on browser. TED-GUI wasm was an extension of TED app both written in GO. Its the same application logic but with slight modification compiled for wasm. GOlang has since <a href="https://golang.org/doc/go1.11"> version 1.11 </a> supported WASM/JS as beta port. Some of the works are still in development. Wasm interacts with the browser frontend using js, and it is possible to build a html web app with wasm interacting with js. <a href="https://github.com/golang/go/wiki/WebAssembly">Go WebAssembly </a> provides the documentation and <a href="https://godoc.org/syscall/js">Syscall/js </a> provides the documentation on the js API available for js to interact with GO function within wasm.
 
-TED-GUI wasm uses a much simplier approach. Using the same concept as TED, it exposes the CLI through go/flags and allows js to interact with the wasm by passing the necessary CLI arguments. This Wiki documents the CLI arguments and shows how js can interfact using argv.js. With this information, you can build a html or WebApp using JS using TED-GUI wasm.
+TED-GUI wasm uses a much simplier approach. Using the same concept as TED, it exposes the CLI through go/flags and allows js to interact with the wasm by passing the necessary CLI arguments. This Wiki the CLI arguments and shows how js can interact using argv.js. With this information, you can build a html or WebApp using JS with TED-GUI wasm.
 
+## Anatomy of TED-GUI WASM
 
