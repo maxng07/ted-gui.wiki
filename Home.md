@@ -1,4 +1,5 @@
-Welcome to the ted-gui wiki!
+Welcome to the ted-gui wiki! <br />
+<img src="https://github.com/maxng07/ted/blob/master/avatar.png">
 
 
 This page seeks to provide information on the integration of TED Wasm used in TED-GUI App. Hopefully this will enable enough information to build your own html and javascript to interact with TED Wasm.
