@@ -50,11 +50,12 @@ On TED-GUI html, it loads wasm_exec.js and loads the wasm binary using WebAssemb
 </html>
 ```
 
-And insert this <p>
+And insert the CLI argument for TED after obtaining it from User's input via FORM or other mechanism by <p>
 ``` 
 go.argv = ['ted-wb.wasm', '-p', pw, ed, '-t', text];
 ```
-then launching a function to trigger "go.run" by run();
+
+finally launching function to trigger "go.run" by run();
 ```
 async function run() {
 			await go.run(inst);
@@ -62,3 +63,16 @@ async function run() {
 		}
 ```
 
+To obtain the results from ted-wb.wasm, we will have to edit wasm_exec.js, otherwise the results is only send to debug console via console.log. In TED-GUI, the compute results from ted-wb.wasm is contain within a variable outtext, which is used in textarea form display.
+
+```
+global.fs = {
+			constants: { O_WRONLY: -1, O_RDWR: -1, O_CREAT: -1, O_TRUNC: -1, O_APPEND: -1, O_EXCL: -1 }, // unused
+			writeSync(fd, buf) {
+				outputBuf += decoder.decode(buf);
+				const nl = outputBuf.lastIndexOf("\n");
+				if (nl != -1) {
+					outtext.value += outputBuf.substr(0,nl) +"\n"; //result output to outtext
+					console.log(outputBuf.substr(0, nl));
+					outputBuf = outputBuf.substr(nl + 1);
+```
