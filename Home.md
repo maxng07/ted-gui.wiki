@@ -76,3 +76,5 @@ global.fs = {
 				console.log(outputBuf.substr(0, nl));
 				outputBuf = outputBuf.substr(nl + 1);
 ```
+
+TED-GUI uses a simplified approach to provide Graphical interface for TED, by modifying the supplied wasm_exec.js and adding the necessary javascript to the html with Form inputs. With the documentation, you can create your own html or WebApp using TED wasm. I can't wait to see what you have create.
