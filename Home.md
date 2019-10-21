@@ -13,9 +13,9 @@ TED-GUI wasm uses a much simplier approach. Using the same concept as TED, it ex
 
 This is taken from a Firefox browser with developer console. TED-GUI wasm is triggered without any arguments and the following error is output to console. The binary expects the following argument to be supplied to it
 
--e  Encryption set to true by default, to decrypt set -e=false or -e=0
--p  passphrase to be used for encryption or decryption. Please remember the passphrase.
--t  text to be encipher/decipher
+-e  Encryption set to true by default, to decrypt set -e=false or -e=0 <br />
+-p  passphrase to be used for encryption or decryption. Please remember the passphrase. <br />
+-t  text to be encipher/decipher <br />
 
 From the same console, you will also notice an array with [ "ted-wb.wasm", "-p", "", "", "-t", "" ]
 This is javascript using argv.js to pass the arguments in array to wasm. The name of the wasm must come first as the js api expects it, but the rest of the arguments need not be in the right sequence, however all 3 arguments are needed.
@@ -25,3 +25,8 @@ An error free execution would look like this
 Notice the array [ "ted-wb.wasm", "-p", "123", "-e", "-t", "hello%20world!" ] which correlates to the input and selection on the html form.
 
 You can design your html or webapp and provides the 3 necessary inputs to TED-GUI wasm for computing.
+
+## Javascript interacting with WASM 
+Since Go version 1.11, Golang supply wasm_exec.js and wasm_exec.html as part of the package. The html and js provides a sample on loading your wasm file in web browser. <a href="https://github.com/golang/go/wiki/WebAssembly"> Go WebAssembly </a> describe this and <a href="https://developer.mozilla.org/en-US/docs/WebAssembly"> Mozilla Site for WebAssembly </a> gives the detail description on how WebAssembly is loaded. 
+
+TED-GUI html and js modified from the supplied GO package wasm_exec.html and wasm_exec.js to pass the CLI arguments from the html form front-end using javascript.
