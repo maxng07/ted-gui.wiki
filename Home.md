@@ -30,3 +30,5 @@ You can design your html or webapp and provides the 3 necessary inputs to TED-GU
 Since Go version 1.11, Golang supply wasm_exec.js and wasm_exec.html as part of the package. The html and js provides a sample on loading your wasm file in web browser. <a href="https://github.com/golang/go/wiki/WebAssembly"> Go WebAssembly </a> describe this and <a href="https://developer.mozilla.org/en-US/docs/WebAssembly"> Mozilla Site for WebAssembly </a> gives the detail description on how WebAssembly is loaded. 
 
 TED-GUI html and js modified from the supplied GO package wasm_exec.html and wasm_exec.js to pass the CLI arguments from the html form front-end using javascript.
+
+On TED-GUI html, it loads wasm_exec.js and loads the wasm binary using WebAssembly instantiateStreaming method as describe in <a href="https://developer.mozilla.org/en-US/docs/WebAssembly/Loading_and_running"> Mozilla Documentation </a>.
