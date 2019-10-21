@@ -67,12 +67,12 @@ To obtain the results from ted-wb.wasm, we will have to edit wasm_exec.js, other
 
 ```
 global.fs = {
-			constants: { O_WRONLY: -1, O_RDWR: -1, O_CREAT: -1, O_TRUNC: -1, O_APPEND: -1, O_EXCL: -1 }, // unused
-			writeSync(fd, buf) {
-				outputBuf += decoder.decode(buf);
-				const nl = outputBuf.lastIndexOf("\n");
-				if (nl != -1) {
-					outtext.value += outputBuf.substr(0,nl) +"\n"; //result output to outtext
-					console.log(outputBuf.substr(0, nl));
-					outputBuf = outputBuf.substr(nl + 1);
+		constants: { O_WRONLY: -1, O_RDWR: -1, O_CREAT: -1, O_TRUNC: -1, O_APPEND: -1, O_EXCL: -1 }, // unused
+		  writeSync(fd, buf) {
+			outputBuf += decoder.decode(buf);
+			const nl = outputBuf.lastIndexOf("\n");
+			if (nl != -1) {
+				outtext.value += outputBuf.substr(0,nl) +"\n"; //result output to outtext
+				console.log(outputBuf.substr(0, nl));
+				outputBuf = outputBuf.substr(nl + 1);
 ```
