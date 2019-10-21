@@ -32,3 +32,33 @@ Since Go version 1.11, Golang supply wasm_exec.js and wasm_exec.html as part of 
 TED-GUI html and js modified from the supplied GO package wasm_exec.html and wasm_exec.js to pass the CLI arguments from the html form front-end using javascript.
 
 On TED-GUI html, it loads wasm_exec.js and loads the wasm binary using WebAssembly instantiateStreaming method as describe in <a href="https://developer.mozilla.org/en-US/docs/WebAssembly/Loading_and_running"> Mozilla Documentation </a>.
+
+```
+<html>
+	<head>
+		<meta charset="utf-8"/>
+		<script src="wasm_exec.js"></script>
+		<script>
+			const go = new Go();
+			WebAssembly.instantiateStreaming(fetch("ted-wb.wasm"), go.importObject).then((result) => {
+			  mod = result.module;
+			  inst = result.instance;
+			});
+		</script>
+	</head>
+	<body></body>
+</html>
+```
+
+And insert this <p>
+``` 
+go.argv = ['ted-wb.wasm', '-p', pw, ed, '-t', text];
+```
+then launching a function to trigger "go.run" by run();
+```
+async function run() {
+			await go.run(inst);
+			inst = await WebAssembly.instantiate(mod, go.importObject); // reset instance
+		}
+```
+
