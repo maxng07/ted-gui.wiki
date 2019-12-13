@@ -78,3 +78,5 @@ global.fs = {
 ```
 
 TED-GUI uses a simplified approach to provide Graphical interface for TED, by modifying the supplied wasm_exec.js and adding the necessary javascript to the html with Form inputs. With the documentation, you can create your own html or WebApp using TED wasm. I can't wait to see what you have create.
+
+See also the possible <a href="https://github.com/maxng07/ted-gui/wiki/Use-Case">Use-Case </a> on TED-GUI
